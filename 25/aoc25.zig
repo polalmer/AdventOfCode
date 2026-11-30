@@ -1,6 +1,6 @@
 const std = @import("std");
 const days = @import("days.zig");
-const help = @import("helper.zig");
+const help = @import("../common/helper.zig");
 
 pub fn main(init:std.process.Init)!void{
     var args_iter = try init.minimal.args.iterateAllocator(init.gpa);

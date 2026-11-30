@@ -1,5 +1,5 @@
 const std = @import("std");
-const help = @import("../helper.zig");
+const help = @import("../../common/helper.zig");
 
 const JunctionBox = struct{
     x:f64 = 0,

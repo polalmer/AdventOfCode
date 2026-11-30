@@ -12,6 +12,33 @@ pub fn getFileIterator(descriminator:[]const u8, dayFolderName:[]const u8, commo
     return std.mem.tokenizeSequence(u8, contents, descriminator);
 }
 
+pub fn askYesOrNo(stdout:*std.Io.Writer, stdin:*std.Io.Reader, comptime question:[]const u8)!bool{
+    while(true){
+        try stdout.print("{s}? y/n\n", .{question});
+        try stdout.flush();
+
+        const answer = try stdin.takeDelimiterExclusive('\n');
+        //keeps the \n byte in the stream therefore needs to toss
+        stdin.toss(1);
+        if(std.mem.eql(u8, answer, "y")){
+            return true;
+        }
+        else if(std.mem.eql(u8, answer, "n")){
+            return false;
+        }
+        std.log.debug("Input:{s}", .{stdin.buffer});
+    }
+}
+
+pub fn getDay(arg:[]const u8) u8{
+   const parsed = std.fmt.parseInt(u8, arg, 10) catch |err|{
+       std.log.debug("Failed to convert:{s} to int, {}", .{arg, err});
+       return 0;
+   };
+   return parsed;
+}
+
+
 pub const CommonWrapper = struct{
     useExample:bool,
     runTaskOne:bool,

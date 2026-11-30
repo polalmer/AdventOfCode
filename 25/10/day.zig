@@ -1,5 +1,5 @@
 const std = @import("std");
-const help = @import("../helper.zig");
+const help = @import("../../common/helper.zig");
 
 pub fn ten(common:help.CommonWrapper) !void{
     var itr = try help.getFileIterator("\n", "10", &common);
@@ -89,7 +89,7 @@ fn partTwo(lineItr:*help.StrIterator, common: *const help.CommonWrapper) !void{
 
     var result:usize = 0;
     for(machines.items)|machine|{
-        const fewestPresses = countJoltage(&machine, 1);
+        const fewestPresses = countJoltage(&machine, 0);
         if(fewestPresses)|found|{
             std.log.debug("joltPress:{d}", .{found});
             result += found;
@@ -108,16 +108,29 @@ fn countJoltage(machine:*const Machine, count:usize) ?usize{
     for(machine.buttons.items)|button|{
         if(!machine.canIncJoltage(&button)) continue;
 
-        //todo instead of adding one get the div and inc by the amount
-        machine.incJoltage(&button);
-        std.log.debug("pressed:{any}", .{button.toggles.items});
+        var maxAmount:usize = 100000000;
+        for(button.toggles.items)|toggleIndex|{
+            const joltage = machine.joltage.items[toggleIndex];
+            const diff = joltage.goal - joltage.state;
+            if(diff > maxAmount) continue;
+            maxAmount = diff;
+        }
+        for(button.toggles.items)|toggleIndex|{
+            var joltage = machine.joltage.items[toggleIndex];
+            joltage.state += maxAmount;
+        }
 
         if(machine.isJolted()) return count;
 
-        const result = countJoltage(machine, count+1);
+
+        //todo create a full copy
+        var copy = machine.*;
+        _ = copy.buttons.orderedRemove(0);
+        const result = countJoltage(&copy, count+maxAmount);
 
         if(result)|found| return found;
 
+        //todo handle the count change
         machine.decJoltage(&button);
     }
     return null;
