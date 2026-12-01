@@ -1,5 +1,5 @@
 const std = @import("std");
-const help = @import("../..common/helper.zig");
+const help = @import("Commons").help;
 
 const Map = std.ArrayList(std.ArrayList(bool));
 

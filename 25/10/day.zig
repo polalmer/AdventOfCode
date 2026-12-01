@@ -1,5 +1,5 @@
 const std = @import("std");
-const help = @import("../../common/helper.zig");
+const help = @import("Commons").help;
 
 pub fn ten(common:help.CommonWrapper) !void{
     var itr = try help.getFileIterator("\n", "10", &common);

@@ -1,5 +1,5 @@
 const std = @import("std");
-const help = @import("../../common/helper.zig");
+const help = @import("Commons").help;
 
 const FreshnessList = std.ArrayList(@Vector(2,usize));
 
