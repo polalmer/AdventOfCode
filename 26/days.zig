@@ -1,5 +1,5 @@
 pub const one = @import("1/day1.zig").one;
-//pub const two = @import("2/day2.zig").two;
+pub const two = @import("2/day.zig").two;
 //pub const three = @import("3/day3.zig").three;
 //pub const four = @import("4/day.zig").four;
 //pub const five = @import("5/day.zig").five;

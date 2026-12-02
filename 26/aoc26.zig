@@ -34,7 +34,7 @@ pub fn main(init:std.process.Init)!void{
     if(args_iter.next())|dayArg|{
         switch(help.getDay(dayArg)){
             1 => try days.one(commons),
-            //2 => try days.two(commons), 
+            2 => try days.two(commons), 
             //3 => try days.three(commons),
             //4 => try days.four(commons),
             //5 => try days.five(commons),
