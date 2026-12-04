@@ -36,7 +36,7 @@ pub fn main(init:std.process.Init)!void{
             1 => try days.one(commons),
             2 => try days.two(commons), 
             3 => try days.three(commons),
-            //4 => try days.four(commons),
+            4 => try days.four(commons),
             //5 => try days.five(commons),
             //6 => try days.six(commons),
             //7 => try days.seven(commons),
