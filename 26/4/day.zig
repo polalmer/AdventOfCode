@@ -16,7 +16,13 @@ fn taskOne(lineItr:*help.StrIterator, alloc:std.mem.Allocator)!void{
 }
 
 fn taskTwo(lineItr:*help.StrIterator, alloc: std.mem.Allocator)!void{
-    _ = .{lineItr, alloc};
+    var long:std.ArrayList(u8) = .empty;
+    while(lineItr.next())|line|{
+        try long.appendSlice(alloc, line);
+    }
+
+    const result = try findPrintInstruction(alloc, long.items);
+    std.log.info("result:{d}", .{result});
 }
 
 fn findPrintInstruction(alloc:std.mem.Allocator, barCode:[]const u8) !usize{
